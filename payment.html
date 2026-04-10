@@ -1,0 +1,26 @@
+<h2>Complete Payment</h2>
+
+<button id="pay-btn">Pay Now</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+    "key": "YOUR_KEY_ID",
+    "amount": "{{payment.amount}}",
+    "currency": "INR",
+    "order_id": "{{payment.id}}",
+
+    "handler": function () {
+        window.location.href = "/payment_success/{{order_id}}";
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('pay-btn').onclick = function(){
+    rzp.open();
+}
+
+</script>

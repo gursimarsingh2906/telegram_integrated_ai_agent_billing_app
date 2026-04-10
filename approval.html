@@ -1,0 +1,14 @@
+<h2>AI Suggested Orders</h2>
+
+{% for order in orders %}
+
+<p>
+    Product: {{order.product}} <br>
+    Supplier: {{order.supplier}} <br>
+    Quantity: {{order.quantity}} <br>
+    Total Price: ₹{{order.total_price}}
+</p>
+
+{% endfor %}
+
+<a href="/">Back</a>
